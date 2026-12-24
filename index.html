@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SentinelBoard — Personal SOC &amp; Cybersecurity Growth Board</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">SB</div>
+        <div class="brand-text">
+          <div class="brand-name">SENTINEL<span>//BOARD</span></div>
+          <div class="brand-sub">Personal Cyber Growth OS</div>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-badge-row">
+          <span class="chip chip-emerald">Google Cyber Cert ✓</span>
+          <span class="chip chip-cyan">B.Tech · Py / C++</span>
+        </div>
+        <label class="profile-label" for="roleSelect">Target Industry Track</label>
+        <select id="roleSelect" class="select-input">
+          <option value="soc-tier1">SOC Analyst (Tier 1)</option>
+          <option value="soc-tier1-plus" selected>SOC Analyst -&gt; Detection &amp; IR</option>
+          <option value="detection-eng">Detection Engineer</option>
+          <option value="threat-hunter">Threat Hunter / DFIR</option>
+        </select>
+        <p class="role-tagline" id="roleTagline"></p>
+      </div>
+
+      <nav class="nav-list" aria-label="Main Navigation">
+        <button class="nav-item active" data-view="roadmap">
+          <span class="nav-icon">01</span>
+          <span>Structured Plan</span>
+        </button>
+        <button class="nav-item" data-view="board">
+          <span class="nav-icon">02</span>
+          <span>Growth Board</span>
+          <span class="nav-pill" id="navBoardCount">0</span>
+        </button>
+        <button class="nav-item" data-view="discover">
+          <span class="nav-icon">03</span>
+          <span>Find Free Resources</span>
+        </button>
+        <button class="nav-item" data-view="edge">
+          <span class="nav-icon">04</span>
+          <span>Python/C++ Edge &amp; Planner</span>
+        </button>
+        <button class="nav-item" data-view="matrix">
+          <span class="nav-icon">05</span>
+          <span>Skill Matrix &amp; Readiness</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-primary btn-full" id="btnOpenAddModal">+ Add Custom Resource</button>
+        <div class="footer-btn-row">
+          <button class="btn btn-ghost btn-sm" id="btnExportJson" title="Download backup JSON">Export</button>
+          <label class="btn btn-ghost btn-sm" for="importFileInput" title="Restore from JSON">Import</label>
+          <input type="file" id="importFileInput" accept=".json" hidden />
+          <button class="btn btn-ghost btn-sm" id="btnResetData" title="Reset board to defaults">Reset</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">&#9776;</button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Structured Growth Plan</h1>
+            <p class="page-subtitle" id="pageSubtitle">Tailored for B.Tech (Python &amp; C++) + Google Cybersecurity Cert -&gt; SOC Analyst &amp; Beyond</p>
+          </div>
+        </div>
+        <div class="kpi-strip" id="kpiStrip">
+          <div class="kpi-box">
+            <span class="kpi-label">Completed</span>
+            <span class="kpi-val" id="kpiCompleted">0 / 0</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">In Progress</span>
+            <span class="kpi-val cyan" id="kpiInProgress">0</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">Hours Earned</span>
+            <span class="kpi-val emerald" id="kpiHours">0h</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">SOC Readiness</span>
+            <span class="kpi-val amber" id="kpiReadiness">0%</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- VIEW 1: STRUCTURED ROADMAP -->
+        <section id="view-roadmap" class="view-section active">
+          <div class="banner-card">
+            <div>
+              <div class="banner-eyebrow">PERSONALIZED STARTING BASELINE</div>
+              <h2>Bridge From Google Cyber Cert to Industry-Ready SOC Analyst</h2>
+              <p>
+                Because you already completed the <strong>Google Cybersecurity Certificate</strong> and know <strong>Python &amp; C++</strong>,
+                this roadmap skips generic theory and prioritizes <strong>hands-on log triage, Windows/Sysmon telemetry, SIEM queries, Sigma/YARA detections, and Python/C++ security tooling</strong>.
+              </p>
+            </div>
+            <div class="banner-actions">
+              <button class="btn btn-primary" data-jump-view="discover">Discover More Free Resources</button>
+              <button class="btn btn-outline" data-jump-view="board">Open Kanban Board</button>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-group">
+              <label for="roadmapTypeFilter">Type</label>
+              <select id="roadmapTypeFilter" class="select-input select-sm">
+                <option value="all">All Types</option>
+                <option value="Lab">Labs</option>
+                <option value="Video">Videos</option>
+                <option value="Tutorial">Tutorials</option>
+                <option value="Docs/Repo">Docs / Repos</option>
+                <option value="Project">Projects</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="roadmapStatusFilter">Status</label>
+              <select id="roadmapStatusFilter" class="select-input select-sm">
+                <option value="all">All Statuses</option>
+                <option value="backlog">Backlog</option>
+                <option value="queued">Queued Next</option>
+                <option value="in_progress">In Progress</option>
+                <option value="done">Completed</option>
+              </select>
+            </div>
+            <div class="filter-group grow">
+              <label for="roadmapSearch">Filter Roadmap</label>
+              <input type="search" id="roadmapSearch" class="text-input" placeholder="Search Splunk, Sysmon, PCAP, Python, YARA..." />
+            </div>
+          </div>
+
+          <div id="roadmapPhasesContainer" class="phases-stack"></div>
+        </section>
+
+        <!-- VIEW 2: KANBAN GROWTH BOARD -->
+        <section id="view-board" class="view-section">
+          <div class="filter-bar">
+            <div class="filter-group">
+              <label for="boardPhaseFilter">Phase</label>
+              <select id="boardPhaseFilter" class="select-input select-sm">
+                <option value="all">All Phases</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="boardTypeFilter">Type</label>
+              <select id="boardTypeFilter" class="select-input select-sm">
+                <option value="all">All Types</option>
+                <option value="Lab">Labs</option>
+                <option value="Video">Videos</option>
+                <option value="Tutorial">Tutorials</option>
+                <option value="Docs/Repo">Docs / Repos</option>
+                <option value="Project">Projects</option>
+              </select>
+            </div>
+            <div class="filter-group grow">
+              <label for="boardSearch">Search Board</label>
+              <input type="search" id="boardSearch" class="text-input" placeholder="Filter cards by title, skill, or provider..." />
+            </div>
+          </div>
+
+          <div class="kanban-grid" id="kanbanGrid">
+            <!-- Columns rendered dynamically -->
+          </div>
+        </section>
+
+        <!-- VIEW 3: LIVE FREE RESOURCE DISCOVERY -->
+        <section id="view-discover" class="view-section">
+          <div class="discover-hero">
+            <div class="discover-search-row">
+              <input
+                type="search"
+                id="discoverQueryInput"
+                class="text-input input-lg"
+                placeholder="Search free labs, tutorials, Sigma rules, Python SOC tools, videos (e.g. Wazuh, Sysmon, Splunk, PCAP)..."
+                value="soc analyst"
+              />
+              <select id="discoverSourceSelect" class="select-input source-select">
+                <option value="all">All Sources (Vault + Live Web)</option>
+                <option value="vault">Curated Free Vault Only</option>
+                <option value="github">GitHub Live Repositories</option>
+                <option value="devto">Dev.to Live Tutorials</option>
+                <option value="hn">Hacker News Tech Discussions</option>
+              </select>
+              <button class="btn btn-primary btn-lg" id="btnRunDiscover">Find Free Resources</button>
+            </div>
+
+            <div class="topic-pills" id="discoverTopicPills">
+              <button class="topic-pill" data-query="sysmon windows logs">Sysmon &amp; Event Logs</button>
+              <button class="topic-pill" data-query="splunk detection">Splunk SPL</button>
+              <button class="topic-pill" data-query="wazuh siem">Wazuh SIEM</button>
+              <button class="topic-pill" data-query="sigma rules">Sigma Rules</button>
+              <button class="topic-pill" data-query="wireshark pcap">Wireshark &amp; PCAP</button>
+              <button class="topic-pill" data-query="python soc automation">Python SOC Automation</button>
+              <button class="topic-pill" data-query="yara malware">YARA &amp; Malware</button>
+              <button class="topic-pill" data-query="mitre attack threat hunting">MITRE Threat Hunting</button>
+              <button class="topic-pill" data-query="active directory blue team">Active Directory Defense</button>
+            </div>
+
+            <div class="quick-launch-bar" id="quickLaunchBar">
+              <span class="ql-label">Direct Free Platform Searches:</span>
+              <a class="ql-link" id="qlYouTube" href="#" target="_blank" rel="noopener noreferrer">YouTube Courses</a>
+              <a class="ql-link" id="qlTryHackMe" href="https://tryhackme.com/hacktivities" target="_blank" rel="noopener noreferrer">TryHackMe Rooms</a>
+              <a class="ql-link" id="qlCyberDefenders" href="https://cyberdefenders.org/blueteam-ctf-challenges/" target="_blank" rel="noopener noreferrer">CyberDefenders Labs</a>
+              <a class="ql-link" id="qlPortSwigger" href="https://portswigger.net/web-security/all-labs" target="_blank" rel="noopener noreferrer">PortSwigger Labs</a>
+              <a class="ql-link" id="qlClassCentral" href="#" target="_blank" rel="noopener noreferrer">Class Central Free</a>
+            </div>
+          </div>
+
+          <div class="discover-status-bar" id="discoverStatusBar">
+            <span id="discoverStatusText">Ready to search curated free resources and live public feeds (GitHub, Dev.to, Hacker News).</span>
+          </div>
+
+          <div class="discover-results-grid" id="discoverResultsGrid"></div>
+        </section>
+
+        <!-- VIEW 4: PYTHON/C++ EDGE & WEEKLY PLANNER -->
+        <section id="view-edge" class="view-section">
+          <div class="two-col-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <div class="banner-eyebrow">YOUR B.TECH CODING ADVANTAGE</div>
+                  <h2>Python &amp; C++ -&gt; Security Engineering Projects</h2>
+                </div>
+              </div>
+              <p class="panel-desc">
+                Most entry-level SOC applicants only click buttons in a SIEM. Building even 2 of these tools separates you for <strong>Tier-2 SOC, SOAR, and Detection Engineering</strong> roles.
+              </p>
+              <div id="edgeProjectsContainer" class="edge-list"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <div class="banner-eyebrow">SUSTAINABLE STUDY ENGINE</div>
+                  <h2>Weekly B.Tech + SOC Sprint Planner</h2>
+                </div>
+              </div>
+              <div class="planner-controls">
+                <label for="weeklyHoursRange">Weekly Study Budget: <strong id="weeklyHoursVal">10 hrs/week</strong></label>
+                <input type="range" id="weeklyHoursRange" min="4" max="25" step="1" value="10" />
+              </div>
+              <div class="planner-split-info">
+                <div class="split-pill"><span>50%</span> Hands-On Labs</div>
+                <div class="split-pill"><span>25%</span> Videos &amp; Concepts</div>
+                <div class="split-pill"><span>25%</span> Python/C++ &amp; Writeups</div>
+              </div>
+              <div id="weeklyScheduleContainer" class="schedule-list"></div>
+              <div class="next-up-box">
+                <h3>Auto-Recommended Next Actions (From Your Board)</h3>
+                <div id="recommendedQueueList" class="mini-queue"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: SKILL MATRIX & READINESS -->
+        <section id="view-matrix" class="view-section">
+          <div class="two-col-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <div class="banner-eyebrow">DYNAMIC TELEMETRY</div>
+                  <h2>6-Pillar SOC Skill Coverage</h2>
+                </div>
+              </div>
+              <p class="panel-desc">Calculated automatically from your completed and in-progress items on the Growth Board.</p>
+              <div id="skillBarsContainer" class="skill-bars"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <div class="banner-eyebrow">HIRING BENCHMARK</div>
+                  <h2>Industry Readiness Checklist</h2>
+                </div>
+              </div>
+              <p class="panel-desc">Self-assess the practical checkpoints hiring managers test in SOC Tier 1 &amp; Detection interviews.</p>
+              <div id="readinessChecklist" class="checklist-stack"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: Add / Edit Resource & Notes -->
+  <div class="modal-backdrop" id="resourceModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add Custom Free Resource</h3>
+        <button class="modal-close" id="btnCloseModal" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="resourceForm" class="modal-form">
+        <input type="hidden" id="formResourceId" />
+        <div class="form-row">
+          <label for="formTitle">Resource Title *</label>
+          <input type="text" id="formTitle" class="text-input" required placeholder="e.g., TryHackMe Windows Event Logs Room" />
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="formProvider">Platform / Creator *</label>
+            <input type="text" id="formProvider" class="text-input" required placeholder="e.g., TryHackMe, YouTube, GitHub" />
+          </div>
+          <div class="form-row">
+            <label for="formUrl">Resource URL *</label>
+            <input type="url" id="formUrl" class="text-input" required placeholder="https://..." />
+          </div>
+        </div>
+        <div class="form-grid-3">
+          <div class="form-row">
+            <label for="formType">Type</label>
+            <select id="formType" class="select-input">
+              <option value="Lab">Lab</option>
+              <option value="Video">Video</option>
+              <option value="Tutorial">Tutorial</option>
+              <option value="Docs/Repo">Docs/Repo</option>
+              <option value="Project">Project</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="formPhase">Roadmap Phase</label>
+            <select id="formPhase" class="select-input"></select>
+          </div>
+          <div class="form-row">
+            <label for="formDomain">Skill Domain</label>
+            <select id="formDomain" class="select-input"></select>
+          </div>
+        </div>
+        <div class="form-grid-3">
+          <div class="form-row">
+            <label for="formStatus">Board Status</label>
+            <select id="formStatus" class="select-input">
+              <option value="backlog">Backlog</option>
+              <option value="queued">Queued Next</option>
+              <option value="in_progress">In Progress</option>
+              <option value="done">Completed</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="formDifficulty">Difficulty</label>
+            <select id="formDifficulty" class="select-input">
+              <option value="Beginner+">Beginner+</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="formHours">Est. Hours</label>
+            <input type="number" id="formHours" class="text-input" min="1" max="100" value="4" />
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="formWhy">Why / Learning Goal</label>
+          <textarea id="formWhy" class="text-input" rows="2" placeholder="What specific SOC concept or lab skill will this build?"></textarea>
+        </div>
+        <div class="form-row">
+          <label for="formNotes">Personal Notes / Lab Writeup URL</label>
+          <textarea id="formNotes" class="text-input" rows="2" placeholder="Key SPL queries learned, Event IDs, or link to your GitHub writeup..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-danger" id="btnDeleteResource" hidden>Delete</button>
+          <div class="spacer"></div>
+          <button type="button" class="btn btn-ghost" id="btnCancelModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save to Board</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/curriculum.js"></script>
+  <script src="js/discovery.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
